@@ -20,9 +20,7 @@ import { fileURLToPath } from "node:url";
 
 // esbuild is a transitive dep of the harness, stored in its pnpm store —
 // anchor the require at its virtual-store entry rather than the root.
-const require = createRequire(
-  "/d1/chuxiong/code/deepseek-harness/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/package.json",
-);
+const require = createRequire(import.meta.url);
 const esbuild = require("esbuild");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
